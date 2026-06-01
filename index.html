@@ -1,0 +1,630 @@
+Here is an HTML document that creates an educational app about the functions of fine art in human life, featuring 10 bilingual points (English/Swahili) and a 5-question homework section.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Fine Art Functions | Kazi za Sanaa Nzuri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f0e7 0%, #e8dfd3 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #2c241a;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 253, 250, 0.92);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.6);
+            backdrop-filter: blur(1px);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #8b5a2b, #4a2e1a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            text-align: center;
+            font-style: italic;
+            color: #6b4c3b;
+            border-bottom: 2px dashed #d9c7b0;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 1.8rem auto;
+            padding-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .lang-badge {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .lang-badge span {
+            background: #ede3d6;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5a3e2a;
+            box-shadow: inset 0 1px 1px rgba(0,0,0,0.02), 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .functions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.6rem;
+            margin: 2rem 0 2.8rem 0;
+        }
+
+        .art-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: #fffef9;
+            border-radius: 2rem;
+            padding: 1.3rem 1.5rem;
+            box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #f0e4d4;
+        }
+
+        .art-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 30px -14px rgba(0, 0, 0, 0.2);
+            background: white;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .function-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #7b4a2c;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid #d9a066;
+            padding-left: 0.7rem;
+        }
+
+        .eng-text {
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+            color: #2b2b2b;
+        }
+
+        .swa-text {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #5e5b55;
+            background: #faf6ef;
+            padding: 0.5rem 0.7rem;
+            border-radius: 1rem;
+            margin-top: 0.5rem;
+            border-left: 2px solid #cbaa7a;
+        }
+
+        .swa-text::before {
+            content: "🇹🇿 Kiswahili: ";
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #9b6e46;
+            letter-spacing: 0.3px;
+        }
+
+        .eng-text::before {
+            content: "🇬🇧 English: ";
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #9b6e46;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .homework-section {
+            background: #f3ede5;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-top: 1rem;
+            border: 1px solid #e2cfb6;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .homework-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            border-bottom: 2px solid #ccb38c;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .homework-title span:first-child {
+            background: #362415;
+            color: #f7ede1;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 1.2rem;
+        }
+
+        .questions-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .questions-list li {
+            background: #fffcf7;
+            margin-bottom: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 1.5rem;
+            font-weight: 500;
+            font-size: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border-left: 8px solid #dba56d;
+            transition: 0.1s;
+        }
+
+        .q-num {
+            display: inline-block;
+            background: #dba56d;
+            color: white;
+            font-weight: bold;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            text-align: center;
+            line-height: 28px;
+            font-size: 0.85rem;
+            margin-right: 12px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #2f241b;
+        }
+
+        .answer-area {
+            margin-top: 1.2rem;
+            background: #fefaf5;
+            border-radius: 1.5rem;
+            padding: 0.8rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+
+        .answer-input {
+            flex: 3;
+            padding: 0.7rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #decbab;
+            background: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .answer-input:focus {
+            border-color: #b87742;
+            box-shadow: 0 0 0 2px rgba(184,119,66,0.2);
+        }
+
+        .check-btn {
+            background: #7b5a3e;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .check-btn:hover {
+            background: #9c6e48;
+            transform: scale(0.97);
+        }
+
+        .feedback {
+            flex: 2;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 2rem;
+            background: #f0e4d8;
+            color: #4c351f;
+        }
+
+        .submit-all {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: #6c4f34;
+            border: none;
+            padding: 0.7rem 1.6rem;
+            font-weight: bold;
+            border-radius: 3rem;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-primary:hover {
+            background: #8b623f;
+        }
+
+        .reset-btn {
+            background: #b0a088;
+        }
+
+        .global-feedback {
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+            background: #e1cfb9;
+            padding: 0.8rem;
+            border-radius: 3rem;
+            color: #2c2a24;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.75rem;
+            color: #95785a;
+            border-top: 1px solid #eedbc8;
+            padding-top: 1.5rem;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .app-container {
+                padding: 1.2rem;
+            }
+            .functions-grid {
+                grid-template-columns: 1fr;
+            }
+            .homework-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <h1>🎨 Fine Art · Sanaa Nzuri</h1>
+    <div style="text-align: center;">
+        <div class="subhead">"Functions in human life · Kazi katika maisha ya binadamu"</div>
+    </div>
+    <div class="lang-badge">
+        <span>📖 English</span>
+        <span>📚 Kiswahili (Tafsiri)</span>
+        <span>✨ 10 essential roles</span>
+    </div>
+
+    <!-- 10 Functions Grid (dynamic but static for clarity, fully bilingual) -->
+    <div class="functions-grid" id="functionsGrid">
+        <!-- Function 1 -->
+        <div class="art-card"><div class="card-icon">🖼️</div><div class="function-title">Emotional Expression</div><div class="eng-text">Art allows individuals to express feelings (joy, sorrow, anger) in a tangible form.</div><div class="swa-text">Sanaa humwezesha mtu kuonyesha hisia (furaha, huzuni, hasira) kwa namna inayoonekana.</div></div>
+        <!-- Function 2 -->
+        <div class="art-card"><div class="card-icon">🧠</div><div class="function-title">Cognitive Development</div><div class="eng-text">Engaging with art improves creativity, critical thinking, and problem-solving.</div><div class="swa-text">Kushiriki sanaa kunakuza ubunifu, fikra makini, na uwezo wa kutatua matatizo.</div></div>
+        <!-- Function 3 -->
+        <div class="art-card"><div class="card-icon">🌍</div><div class="function-title">Cultural Preservation</div><div class="eng-text">Fine art records traditions, history, and heritage for future generations.</div><div class="swa-text">Sanaa nzuri huhifadhi mila, historia, na urithi kwa vizazi vijavyo.</div></div>
+        <!-- Function 4 -->
+        <div class="art-card"><div class="card-icon">💬</div><div class="function-title">Social Commentary</div><div class="eng-text">Art challenges norms, raises awareness about injustice and social issues.</div><div class="swa-text">Sanaa hupinga kanuni, huongeza ufahamu kuhusu ukosefu wa haki na masuala ya kijamii.</div></div>
+        <!-- Function 5 -->
+        <div class="art-card"><div class="card-icon">🌈</div><div class="function-title">Therapeutic Healing</div><div class="eng-text">Art therapy reduces stress, trauma recovery, and mental well-being.</div><div class="swa-text">Tiba ya sanaa hupunguza msongo, uponyaji wa kiwewe, na afya ya akili.</div></div>
+        <!-- Function 6 -->
+        <div class="art-card"><div class="card-icon">🏛️</div><div class="function-title">Spiritual & Ritualistic</div><div class="eng-text">Used in ceremonies, meditation, connecting with the divine or inner self.</div><div class="swa-text">Hutumiwa katika sherehe, tafakuri, kuungana na Mungu au nafsi ya ndani.</div></div>
+        <!-- Function 7 -->
+        <div class="art-card"><div class="card-icon">📢</div><div class="function-title">Communication & Narrative</div><div class="eng-text">Visual storytelling transcends language barriers, sharing universal ideas.</div><div class="swa-text">Usimulizi wa masimulizi kwa macho huvuka vizuizi vya lugha, kushirikisha mawazo ya kiwango kikubwa.</div></div>
+        <!-- Function 8 -->
+        <div class="art-card"><div class="card-icon">🎓</div><div class="function-title">Educational Tool</div><div class="eng-text">Art enhances learning, memory retention, and makes complex topics accessible.</div><div class="swa-text">Sanaa huboresha ujifunzaji, kukumbuka, na hufanya mada ngumu kupatikana kwa urahisi.</div></div>
+        <!-- Function 9 -->
+        <div class="art-card"><div class="card-icon">💎</div><div class="function-title">Aesthetic Pleasure</div><div class="eng-text">Beauty and harmony from art enrich daily life, inspire joy and wonder.</div><div class="swa-text">Uzuri na uwiano kutoka sanaa huboresha maisha ya kila siku, huleta furaha na mshangao.</div></div>
+        <!-- Function 10 -->
+        <div class="art-card"><div class="card-icon">🤝</div><div class="function-title">Community Identity</div><div class="eng-text">Shared artistic expressions strengthen belonging, unity and local pride.</div><div class="swa-text">Maneno ya kisanii ya pamoja huimarisha ushirika, umoja na fahari za kienyeji.</div></div>
+    </div>
+
+    <!-- HOMEWORK SECTION (5 QUESTIONS) -->
+    <div class="homework-section">
+        <div class="homework-title">
+            <span>📚 Homework / Kazi ya Nyumbani</span>
+            <span style="font-size:0.8rem;">✍️ Answer 5 questions</span>
+        </div>
+        <ul class="questions-list" id="questionsList">
+            <!-- dynamic JS generated but also define with static data for clarity -->
+        </ul>
+        <div class="submit-all">
+            <button class="btn-primary" id="checkAllBtn">✅ Check All Answers / Angalia Zote</button>
+            <button class="btn-primary reset-btn" id="resetAnswersBtn">⟳ Reset / Weka upya</button>
+        </div>
+        <div id="globalMessage" class="global-feedback"></div>
+    </div>
+    <footer>
+        🎭 Fine Art enriches every dimension of human existence | Sanaa nzuri inaboresha kila kipengele cha uhai wa binadamu
+    </footer>
+</div>
+
+<script>
+    // 5 Homework Questions in English & Swahili (bilingual display)
+    const questionsData = [
+        {
+            eng: "Explain how fine art serves as a tool for emotional expression. Give one real-life example.",
+            swa: "Eleza jinsi sanaa nzuri inavyotumika kama chombo cha kuelezea hisia. Toa mfano mmoja wa maisha halisi."
+        },
+        {
+            eng: "Describe two ways in which art helps preserve cultural heritage in communities.",
+            swa: "Eleza njia mbili ambazo sanaa husaidia kuhifadhi urithi wa kitamaduni katika jamii."
+        },
+        {
+            eng: "Why is aesthetic pleasure important for mental well-being? Connect it with fine art.",
+            swa: "Kwa nini raha ya urembo ni muhimu kwa afya ya akili? Unganisha na sanaa nzuri."
+        },
+        {
+            eng: "How can fine art be used as social commentary? Provide an example of an artwork addressing a social issue.",
+            swa: "Sanaa nzuri inawezaje kutumika kama ufaulu wa kijamii? Toa mfano wa kazi ya sanaa inayozungumzia suala la kijamii."
+        },
+        {
+            eng: "In your opinion, which function of fine art is most relevant to modern education? Justify.",
+            swa: "Kwa maoni yako, ni kazi gani ya sanaa nzuri inayofaa zaidi kwa elimu ya kisasa? Thibitisha."
+        }
+    ];
+
+    // store user answers as objects: { text: "", feedbackGiven: false, lastFeedback: "" }
+    let userAnswers = [];
+    let feedbackState = [];
+
+    // Helper to initialize answers array
+    function initAnswers() {
+        userAnswers = [];
+        feedbackState = [];
+        for (let i = 0; i < questionsData.length; i++) {
+            userAnswers.push({ text: "", checked: false, feedbackMsg: "" });
+        }
+    }
+
+    // Render homework questions list with inputs and feedback areas
+    function renderHomework() {
+        const container = document.getElementById('questionsList');
+        if (!container) return;
+        container.innerHTML = '';
+        for (let i = 0; i < questionsData.length; i++) {
+            const q = questionsData[i];
+            const li = document.createElement('li');
+            // Question number and bilingual text
+            const qHeader = document.createElement('div');
+            qHeader.style.marginBottom = '10px';
+            qHeader.innerHTML = `<span class="q-num">${i+1}</span> <span class="question-text">🇬🇧 ${q.eng}</span><br><span style="margin-left: 40px; font-size:0.85rem; color:#7b5a46;">🇹🇿 ${q.swa}</span>`;
+            li.appendChild(qHeader);
+            
+            // Answer input area
+            const answerDiv = document.createElement('div');
+            answerDiv.className = 'answer-area';
+            const inputField = document.createElement('input');
+            inputField.type = 'text';
+            inputField.placeholder = 'Type your answer (English or Swahili) ...';
+            inputField.className = 'answer-input';
+            inputField.value = userAnswers[i]?.text || '';
+            // store reference index
+            inputField.dataset.index = i;
+            inputField.addEventListener('input', (e) => {
+                const idx = parseInt(e.target.dataset.index);
+                userAnswers[idx].text = e.target.value;
+                // whenever user changes answer, reset local feedback visibility but keep stored feedback msg? better reset check flag for this question visually
+                if (userAnswers[idx].checked) {
+                    userAnswers[idx].checked = false;
+                    userAnswers[idx].feedbackMsg = "";
+                    const fbSpan = answerDiv.querySelector('.feedback');
+                    if (fbSpan) fbSpan.innerText = "✏️ Answer updated — re-check required.";
+                    const checkBtn = answerDiv.querySelector('.check-btn');
+                    if(checkBtn) checkBtn.style.background = "#7b5a3e";
+                    globalMsgClearTemporarily();
+                } else {
+                    // if not checked, just update but preserve feedback maybe empty
+                    const fbSpan = answerDiv.querySelector('.feedback');
+                    if(fbSpan && userAnswers[idx].feedbackMsg && !userAnswers[idx].checked) {
+                        // but since unchecked, we keep but indicate not verified
+                        fbSpan.innerText = userAnswers[idx].feedbackMsg + " (⚠️ edited, check again)";
+                    } else if(fbSpan && !userAnswers[idx].checked){
+                        fbSpan.innerText = "📝 Waiting for check.";
+                    }
+                }
+            });
+            
+            const checkBtn = document.createElement('button');
+            checkBtn.innerText = "✔️ Check";
+            checkBtn.className = 'check-btn';
+            checkBtn.dataset.index = i;
+            
+            const feedbackSpan = document.createElement('span');
+            feedbackSpan.className = 'feedback';
+            // preload if any existing feedback
+            if(userAnswers[i]?.feedbackMsg && userAnswers[i].checked){
+                feedbackSpan.innerText = userAnswers[i].feedbackMsg;
+            } else {
+                feedbackSpan.innerText = "⏳ Not checked yet.";
+            }
+            
+            answerDiv.appendChild(inputField);
+            answerDiv.appendChild(checkBtn);
+            answerDiv.appendChild(feedbackSpan);
+            li.appendChild(answerDiv);
+            
+            // check button logic
+            checkBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(checkBtn.dataset.index);
+                const answerText = userAnswers[idx]?.text.trim() || "";
+                if(answerText === "") {
+                    feedbackSpan.innerText = "⚠️ Please write an answer before checking. / Tafadhali andika jibu kabla ya kuangalia.";
+                    userAnswers[idx].checked = false;
+                    userAnswers[idx].feedbackMsg = feedbackSpan.innerText;
+                    return;
+                }
+                // simple heuristic feedback: check minimum length and give encouraging custom messages based on language
+                let feedbackMsg = "";
+                if(answerText.length < 8) {
+                    feedbackMsg = "💡 Try to elaborate more. / Jaribu kupanua zaidi.";
+                } else {
+                    // give positive, constructive feedback bilingual style
+                    const lowerAns = answerText.toLowerCase();
+                    if(lowerAns.includes("art") || lowerAns.includes("sanaa") || lowerAns.includes("emotion") || lowerAns.includes("hisia") || lowerAns.includes("culture") || lowerAns.includes("utamaduni")) {
+                        feedbackMsg = "✅ Good insight! Your answer shows understanding. / Ufahamu mzuri! Jibu lako linaonyesha uelewa.";
+                    } else {
+                        feedbackMsg = "👍 Acknowledged! Keep connecting with art concepts. / Imepokelewa! Endelea kuunganisha na dhana za sanaa.";
+                    }
+                }
+                // mark as checked
+                userAnswers[idx].checked = true;
+                userAnswers[idx].feedbackMsg = feedbackMsg;
+                feedbackSpan.innerText = feedbackMsg;
+                checkBtn.style.background = "#4e6b3c";
+                globalMsgClearTemporarily();
+            });
+            
+            container.appendChild(li);
+        }
+    }
+    
+    function globalMsgClearTemporarily() {
+        const globalDiv = document.getElementById('globalMessage');
+        if(globalDiv) {
+            globalDiv.innerText = "";
+        }
+    }
+    
+    // Check all answers at once
+    function checkAllAnswers() {
+        let allAnswered = true;
+        let answeredCount = 0;
+        for(let i = 0; i < questionsData.length; i++) {
+            const ans = userAnswers[i]?.text.trim() || "";
+            if(ans === "") {
+                allAnswered = false;
+                // mark feedback on that specific question's feedback area? we can update individually.
+                const allQuestionsDiv = document.querySelectorAll('.questions-list li');
+                if(allQuestionsDiv[i]) {
+                    const feedbackSpan = allQuestionsDiv[i].querySelector('.feedback');
+                    if(feedbackSpan) {
+                        feedbackSpan.innerText = "❗ Missing answer. Please write something.";
+                        if(userAnswers[i]) userAnswers[i].feedbackMsg = "❗ Missing answer.";
+                        userAnswers[i].checked = false;
+                    }
+                }
+            } else {
+                answeredCount++;
+                // provide automatic constructive feedback as if check clicked
+                let feedbackMsg = "";
+                if(ans.length < 8) feedbackMsg = "💡 Short answer, but noted. Try to expand. / Jibu fupi, lakini limepokelewa. Jaribu kupanua.";
+                else {
+                    if(ans.toLowerCase().includes("art") || ans.toLowerCase().includes("sanaa") || ans.toLowerCase().includes("expression") || ans.toLowerCase().includes("kujieleza"))
+                        feedbackMsg = "✅ Insightful! You demonstrate understanding. / Unaonyesha uelewa mzuri!";
+                    else feedbackMsg = "👍 Valid attempt. Consider deeper reflection. / Jaribu zuri, zingatia tafakari zaidi.";
+                }
+                userAnswers[i].checked = true;
+                userAnswers[i].feedbackMsg = feedbackMsg;
+                const liItem = document.querySelectorAll('.questions-list li')[i];
+                if(liItem) {
+                    const fbSpan = liItem.querySelector('.feedback');
+                    if(fbSpan) fbSpan.innerText = feedbackMsg;
+                    const btn = liItem.querySelector('.check-btn');
+                    if(btn) btn.style.background = "#4e6b3c";
+                }
+            }
+        }
+        const globalDiv = document.getElementById('globalMessage');
+        if(allAnswered) {
+            globalDiv.innerText = `🎉 Excellent! You've answered all ${questionsData.length} questions. Great reflection on fine art! / Umefanya vizuri kujibu maswali yote! Tafakari nzuri kuhusu sanaa nzuri. 🎨`;
+            globalDiv.style.background = "#ccddbc";
+        } else {
+            globalDiv.innerText = `📝 You have answered ${answeredCount} out of ${questionsData.length} questions. Please complete the missing ones. / Umejibu ${answeredCount} kati ya ${questionsData.length}. Tafadhali kamilisha yaliyobaki.`;
+            globalDiv.style.background = "#f8e3cf";
+        }
+    }
+    
+    // Reset all answers and clear feedback
+    function resetAllAnswers() {
+        for(let i = 0; i < questionsData.length; i++) {
+            userAnswers[i] = { text: "", checked: false, feedbackMsg: "" };
+        }
+        // re-render to clear fields
+        renderHomework();
+        const globalDiv = document.getElementById('globalMessage');
+        if(globalDiv) globalDiv.innerText = "🔄 All answers cleared. You can start fresh! / Majibu yote yamefutwa. Anza upya!";
+        setTimeout(() => {
+            if(globalDiv) globalDiv.style.background = "#e1cfb9";
+        }, 100);
+    }
+    
+    // initial setup
+    initAnswers();
+    renderHomework();
+    
+    // Attach global buttons
+    const checkAllBtn = document.getElementById('checkAllBtn');
+    const resetBtn = document.getElementById('resetAnswersBtn');
+    if(checkAllBtn) checkAllBtn.addEventListener('click', checkAllAnswers);
+    if(resetBtn) resetBtn.addEventListener('click', resetAllAnswers);
+    
+    // Helper to sync when user interacts with inline check, updating userAnswers after render but already working via event.
+    // Also ensure that after reset we reinitialize feedback in memory.
+    window.resetAllAnswers = resetAllAnswers;
+    window.checkAllAnswers = checkAllAnswers;
+    
+    // small fix: ensure after reset answer array is consistent 
+    function patchInitial() {
+        // if user had any pre-existing, no issues.
+        for(let i=0;i<userAnswers.length;i++) {
+            if(!userAnswers[i]) userAnswers[i] = {text: "", checked:false, feedbackMsg:""};
+        }
+    }
+    patchInitial();
+</script>
+</body>
+</html>
+```
